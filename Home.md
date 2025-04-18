@@ -13,7 +13,7 @@ Key features
 # Getting Started
 
 If you're new to Grace, start with:
-- [What is Grace?](https://github.com/Code-Society-Lab/grace-framework/wiki/What-is-Grace) 
+- [What is Grace?](https://github.com/Code-Society-Lab/grace-framework/wiki/Getting-Started#inspiration) 
 - [Getting Started](https://github.com/Code-Society-Lab/grace-framework/wiki/Getting-Started)
 
 # Resources
