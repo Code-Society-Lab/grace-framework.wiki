@@ -18,7 +18,7 @@ If you're new to Grace, start with:
 
 # Resources
 
-Here's a list of useful resources that might be useful when working with **Grace Framework**:
+Here's a list of resources that might be useful when working with **Grace Framework**:
 - [Python's Doc](https://docs.python.org/3/)
 - [Discord's doc](https://discord.com/developers/docs/intro)
 - [Discord.py](https://discordpy.readthedocs.io/en/stable/)
