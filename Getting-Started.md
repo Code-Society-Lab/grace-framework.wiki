@@ -8,7 +8,7 @@ Welcome to the official wiki for Grace Framework — an extensible, opinionated 
 - Built-in Generators: Create extensions, models and more with a single command
 
 #### Inspiration
-Grace Framework was inspired by the evolution of our community discord bot, [Grace](https://github.com/Code-Society-Lab/grace), that evolved, gaining support for modular extensions, database integrations, and rapid feature development — it began to resemble a standalone framework. Recognizing its potential, we decided to extracted its architecture into Grace Framework, making its ease-of-use and flexibility available to developers everywhere.
+Grace Framework was inspired by our community discord bot, [Grace](https://github.com/Code-Society-Lab/grace), that evolved into a modular and powerful bot — it began to resemble a standalone framework. Recognizing its potential, we decided to extracted its architecture into Grace Framework, making its ease-of-use and flexibility available to other developers.
 
 #### What is This Guide For
 This guide will provide you with every details necessary to getting started and understanding the basic concepts of Grace Framework.
@@ -20,7 +20,7 @@ This guide will show you:
 - How to configure your bot
 
 # Creating a New Bot
-Throughout this guide, we will create a bot called `task-bot` - a simple task manager bot. 
+Throughout this guide, we will create a bot called `task-bot` - a simple task manager bot.
 
 This bot will able to do the follow:
 - List all current tasks - `/list`
@@ -114,7 +114,7 @@ Now, let's run your bot with:
 $ grace run
 ```
 
-If your token is setup properly, this will run the bot and show this:
+If your token is setup properly, it will show this:
 ```bash
 [2025-04-18 01:22:25] development _show_application_info cli INFO 
 | Discord.py version: 2.5.2
