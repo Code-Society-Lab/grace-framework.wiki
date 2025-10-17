@@ -62,7 +62,7 @@ To install the development version:
 ```
 $ git clone https://github.com/Code-Society-Lab/grace-framework.git
 $ cd grace-framework
-$ pip install -e .
+$ pip install -e .[dev]
 ```
 
 ## Generate Your Bot
@@ -111,8 +111,9 @@ Don’t forget to invite your bot into your discord server to test it.
 ### Run Your Bot
 Now, let's run your bot with:
 ```
-$ grace run
+$ grace run --watch
 ```
+> `--watch` enabled the hot reload
 
 If your token is setup properly, it will show this:
 ```bash
@@ -121,6 +122,7 @@ If your token is setup properly, it will show this:
 | PID: 895923
 | Environment: development
 | Syncing command: True
+| Watcher enabled: True
 | Using database: task_bot_development.db with sqlite
 [2025-04-18 01:22:25] development __init__ selector_events DEBUG Using selector: EpollSelector
 2025-04-18 01:22:25 WARNING  discord.ext.commands.bot Privileged message content intent is missing, commands may not work as expected.
