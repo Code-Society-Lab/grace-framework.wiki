@@ -142,9 +142,9 @@ Let's start by generating our first model by using the built-in generator:
 $ grace generate model Task name:str description:str done:bool
 ```
 
-This command does several things. It creates...
-    A migration in the db/alembic/version folder.
-    An SQLModel model in `bot/models/task.py`
+This command does several things. It creates:
+- A migration in the db/alembic/version folder.
+- An SQLModel model in `bot/models/task.py`
 
 > Defining columns in the generate command is currently limited to basic python types (e.i. int, float, str, bool, etc)
 
