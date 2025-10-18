@@ -104,7 +104,7 @@ DISCORD_TOKEN=Past your token here
 ```
 
 
-Don’t forget to invite your bot into your discord server to test it.
+_Don’t forget to invite your bot into your discord server to test it._
 
 > 🚨 DO NOT SHARE YOUR TOKEN OR `.env` WITH ANYONE. [In case of accidental reveal, reset it as soon as possible.](https://support-dev.discord.com/hc/en-us/articles/6470840524311-Why-can-t-I-copy-my-bot-s-token-)
 
@@ -136,6 +136,19 @@ If your token is setup properly, it will show this:
 ```
 
 # Creating a Database Model
+Let's start by generating our first model by using the built-in generator:
+
+```bash
+$ grace generate model Task name:str description:str done:bool
+```
+
+This command does several things. It creates...
+    A migration in the db/alembic/version folder.
+    An SQLModel model in `bot/models/task.py`
+
+> Defining columns in the generate command is currently limited to basic python types (e.i. int, float, str, bool, etc)
+
+# Creating an Extension
 This guide is still being written!
 
 ![meme about writing doc](https://i.imgflip.com/4ejf7m.jpg)
