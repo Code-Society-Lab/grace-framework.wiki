@@ -261,7 +261,11 @@ Let’s make our bot useful by allowing it to **list**, **add**, **delete**, and
 
 Start by importing what you’ll need at the top of the file:
 ```
-from discord.ext import commands
+from discord.ext.commands import (
+    Cog,
+    Context,
+    hybrid_command,
+)
 from bot.models.task import Task
 ```
 
@@ -269,8 +273,8 @@ from bot.models.task import Task
 Let’s begin with a simple command that lists all existing tasks.
 
 ```python
-@commands.command(name="list")
-async def list_tasks(self, ctx: commands.Context):
+@hybrid_command(name="list")
+async def list_tasks(self, ctx: Context):
     tasks = Task.all()
 
     if not tasks:
@@ -285,8 +289,8 @@ This command fetches all Task records and sends them as a formatted message.
 ### Adding a Task
 Next, let’s allow users to create new tasks directly:
 ```py
-@commands.command(name="add")
-async def add_task(self, ctx: commands.Context, name: str, *, description: str = ""):
+@hybrid_command(name="add")
+async def add_task(self, ctx: Context, name: str, *, description: str = ""):
     task = Task.create(name=name, description=description, done=False)
     await ctx.send(f"Added task: **{task.name}**")
 ```
@@ -299,8 +303,8 @@ Now users can type something like:
 ### Deleting a Task
 Let’s also let users delete tasks by name:
 ```
-@commands.command(name="delete")
-async def delete_task(self, ctx: commands.Context, *, name: str):
+@hybrid_command(name="delete")
+async def delete_task(self, ctx: Context, *, name: str):
     task = Task.find_by(name=name)
 
     if not task:
@@ -315,8 +319,8 @@ async def delete_task(self, ctx: commands.Context, *, name: str):
 ### Marking a Task as Done
 Finally, we’ll add a command to mark a task as completed:
 ```python
-@commands.command()
-async def done_task(self, ctx: commands.Context, *, name: str):
+@hybrid_command(name="done")
+async def done_task(self, ctx: Context, *, name: str):
     task = await Task.first(where=(Task.name == name))
     if not task:
         await ctx.send(f"No task found with name '{name}'.")
