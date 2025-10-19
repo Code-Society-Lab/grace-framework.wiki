@@ -237,10 +237,10 @@ This command creates a new Cog module inside your project at:
 ```
 bot/extensions/task_cog.py
 ```
-The generated file looks like this:
-```
-from discord.ext.commands import Cog
 
+The generated file looks like this:
+```python
+from discord.ext.commands import Cog
 from grace.bot import Bot
 
 
@@ -260,7 +260,7 @@ The TasksCog class is registered automatically when your bot starts, and you can
 Let’s make our bot useful by allowing it to **list**, **add**, **delete**, and mark tasks as **done** through Discord commands.
 
 Start by importing what you’ll need at the top of the file:
-```
+```python
 from discord.ext.commands import (
     Cog,
     Context,
@@ -288,7 +288,7 @@ This command fetches all Task records and sends them as a formatted message.
 
 ### Adding a Task
 Next, let’s allow users to create new tasks directly:
-```py
+```python
 @hybrid_command(name="add")
 async def add_task(self, ctx: Context, name: str, *, description: str = ""):
     task = Task.create(name=name, description=description, done=False)
@@ -302,7 +302,7 @@ Now users can type something like:
 
 ### Deleting a Task
 Let’s also let users delete tasks by name:
-```
+```python
 @hybrid_command(name="delete")
 async def delete_task(self, ctx: Context, *, name: str):
     task = Task.find_by(name=name)
