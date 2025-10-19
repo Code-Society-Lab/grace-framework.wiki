@@ -294,6 +294,7 @@ async def add_task(self, ctx: commands.Context, name: str, *, description: str =
 Now users can type something like:
 ```
 /add "Write docs" Finish the getting started guide
+```
 
 ### Deleting a Task
 Let’s also let users delete tasks by name:
