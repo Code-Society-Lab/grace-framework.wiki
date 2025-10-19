@@ -59,11 +59,21 @@ $ pip install grace-framework
 ```
 
 To install the development version:
+
+Linux/Win:
 ```
 $ git clone https://github.com/Code-Society-Lab/grace-framework.git
 $ cd grace-framework
 $ pip install -e .[dev]
 ```
+
+MacOS:
+```
+$ git clone https://github.com/Code-Society-Lab/grace-framework.git
+$ cd grace-framework
+$ pip install -e ".[dev]"
+```
+
 
 ## Generate Your Bot
 Grace comes with a utility script to simplify interaction with your bot. By typing `grace --help` you can see the full list of commands you can use. Outside of a project, only one `grace new` is available. This command will generate a new project.
