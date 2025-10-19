@@ -337,7 +337,7 @@ async def done_task(self, ctx: Context, *, task_id: int):
         await ctx.send(f"No task found with name '{name}'.")
         return
 
-    await task.update(done=True)
+    task.update(done=True)
     await ctx.send(f"Marked **{task.name}** as done ✅")
 ```
 
