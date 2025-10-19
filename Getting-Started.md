@@ -24,9 +24,9 @@ Throughout this guide, we will create a bot called `task-bot` - a simple task ma
 
 This bot will able to do the follow:
 - List all current tasks - `/list`
-- Add new tasks - `/add <task description>`
-- Remove existing tasks - `/delete <task id>`
-- Mark tasks as complete - `/done <task id>`
+- Add new tasks - `/add <task name> <task description>`
+- Remove existing tasks - `/delete <task name>`
+- Mark tasks as complete - `/done <task name>`
 
 ## Installation
 
@@ -224,7 +224,116 @@ Example output:
 [2025-10-18 21:05:42] development db_up INFO Upgrade successful.
 ```
 
-# Creating an Extension
+# Creating a Cog
+Now that we have a model and a table for storing tasks, let’s give our bot a way to interact with them.
+In Grace, this is done using Cogs — modular classes that group related commands together. They contain the logic that responds to user actions.
+
+Let’s generate our first one:
+```bash
+$ grace generate cog Task
+```
+
+This command creates a new Cog module inside your project at:
+```
+bot/extensions/task_cog.py
+```
+The generated file looks like this:
+```
+from discord.ext.commands import Cog
+
+from grace.bot import Bot
+
+
+class TasksCog(Cog, name="Tasks"):
+    def __init__(self, bot: Bot):
+        self.bot: Bot = bot
+
+
+async def setup(bot: Bot):
+    await bot.add_cog(TasksCog(bot))
+```
+This is the starting point for your command logic.
+
+The TasksCog class is registered automatically when your bot starts, and you can define commands inside it to interact with your models.
+
+## Adding Commands
+Let’s make our bot useful by allowing it to **list**, **add**, **delete**, and mark tasks as **done** through Discord commands.
+
+Start by importing what you’ll need at the top of the file:
+```
+from discord.ext import commands
+from bot.models.task import Task
+```
+
+### Listing tasks
+Let’s begin with a simple command that lists all existing tasks.
+
+```python
+@commands.command(name="list")
+async def list_tasks(self, ctx: commands.Context):
+    tasks = Task.all()
+
+    if not tasks:
+        await ctx.send("No tasks found.")
+        return
+
+    lines = [f"- {'✅' if t.done else '❌'} **{t.name}**: {t.description or ''}" for t in tasks]
+    await ctx.send("\n".join(lines))
+```
+This command fetches all Task records and sends them as a formatted message.
+
+### Adding a Task
+Next, let’s allow users to create new tasks directly:
+```py
+@commands.command(name="add")
+async def add_task(self, ctx: commands.Context, name: str, *, description: str = ""):
+    task = Task.create(name=name, description=description, done=False)
+    await ctx.send(f"Added task: **{task.name}**")
+```
+
+Now users can type something like:
+```
+/add "Write docs" Finish the getting started guide
+
+### Deleting a Task
+Let’s also let users delete tasks by name:
+```
+@commands.command(name="delete")
+async def delete_task(self, ctx: commands.Context, *, name: str):
+    task = Task.find_by(name=name)
+
+    if not task:
+        await ctx.send(f"No task found with name '{name}'.")
+        return
+
+    await task.delete()
+    await ctx.send(f"Deleted task: **{name}** 🗑️")
+
+```
+
+### Marking a Task as Done
+Finally, we’ll add a command to mark a task as completed:
+```python
+@commands.command()
+async def done_task(self, ctx: commands.Context, *, name: str):
+    task = await Task.first(where=(Task.name == name))
+    if not task:
+        await ctx.send(f"No task found with name '{name}'.")
+        return
+
+    await task.update(done=True)
+    await ctx.send(f"Marked **{task.name}** as done ✅")
+```
+
+### Trying it out
+```
+/add "Write docs" Finish the migration section
+/list
+/done "Write docs"
+!list
+!delete "Write docs"
+```
+
 This guide is still being written!
 
 ![meme about writing doc](https://i.imgflip.com/4ejf7m.jpg)
