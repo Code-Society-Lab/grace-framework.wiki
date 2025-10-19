@@ -333,7 +333,3 @@ async def done_task(self, ctx: commands.Context, *, name: str):
 !list
 !delete "Write docs"
 ```
-
-This guide is still being written!
-
-![meme about writing doc](https://i.imgflip.com/4ejf7m.jpg)
