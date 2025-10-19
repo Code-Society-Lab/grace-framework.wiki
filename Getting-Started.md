@@ -25,8 +25,8 @@ Throughout this guide, we will create a bot called `task-bot` - a simple task ma
 This bot will able to do the follow:
 - List all current tasks - `/list`
 - Add new tasks - `/add <task name> <task description>`
-- Remove existing tasks - `/delete <task name>`
-- Mark tasks as complete - `/done <task name>`
+- Remove existing tasks - `/delete <task id>`
+- Mark tasks as complete - `/done <task id>`
 
 ## Installation
 
@@ -291,7 +291,7 @@ async def list_tasks(self, ctx: Context):
         await ctx.send("No tasks found.")
         return
 
-    lines = [f"- {'✅' if t.done else '❌'} **{t.name}**: {t.description or ''}" for t in tasks]
+    lines = [f"- {'✅' if t.done else '❌'} [{t.id}] **{t.name}**: {t.description or ''}" for t in tasks]
     await ctx.send("\n".join(lines))
 ```
 This command fetches all Task records and sends them as a formatted message.
@@ -314,11 +314,11 @@ Now users can type something like:
 Let’s also let users delete tasks by name:
 ```python
 @hybrid_command(name="delete")
-async def delete_task(self, ctx: Context, *, name: str):
-    task = Task.find_by(name=name)
+async def delete_task(self, ctx: Context, *, task_id: int):
+    task = Task.find(task_id)
 
     if not task:
-        await ctx.send(f"No task found with name '{name}'.")
+        await ctx.send(f"No task found with id '{task_id}'.")
         return
 
     await task.delete()
@@ -330,8 +330,9 @@ async def delete_task(self, ctx: Context, *, name: str):
 Finally, we’ll add a command to mark a task as completed:
 ```python
 @hybrid_command(name="done")
-async def done_task(self, ctx: Context, *, name: str):
-    task = await Task.first(where=(Task.name == name))
+async def done_task(self, ctx: Context, *, task_id: int):
+    task = Task.find(task_id)
+
     if not task:
         await ctx.send(f"No task found with name '{name}'.")
         return
@@ -344,9 +345,9 @@ async def done_task(self, ctx: Context, *, name: str):
 ```
 /add "Write docs" Finish the migration section
 /list
-/done "Write docs"
+/done 1
 !list
-!delete "Write docs"
+!delete 1
 ```
 
 # Writing Tests
