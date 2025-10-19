@@ -338,3 +338,8 @@ async def done_task(self, ctx: Context, *, name: str):
 !list
 !delete "Write docs"
 ```
+
+# Writing Tests
+This guide is still being written!
+
+![write the doc](https://camo.githubusercontent.com/336d5369ee5f8bb064963066f0217818b0b770a4cf13833886f446533955b4d0/68747470733a2f2f692e696d67666c69702e636f6d2f34656a66376d2e6a7067)
