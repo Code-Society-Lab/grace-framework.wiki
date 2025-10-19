@@ -136,17 +136,93 @@ If your token is setup properly, it will show this:
 ```
 
 # Creating a Database Model
-Let's start by generating our first model by using the built-in generator:
+Let's start by generating our first model using the built-in generator:
 
 ```bash
 $ grace generate model Task name:str description:str done:bool
 ```
 
-This command does several things. It creates:
-- A migration in the db/alembic/version folder.
-- An SQLModel model in `bot/models/task.py`
+This command does several things automatically:
+- Creates a new database migration inside `db/alembic/versions/`.
+- Generates a new SQLModel class in `bot/models/task.py`.
+- Registers the model so it can be used directly with the built-in ORM utilities.
 
-> Defining columns in the generate command is currently limited to basic python types (e.i. int, float, str, bool, etc)
+Example output:
+```bash
+[2025-10-18 21:02:21] development generate model_generator INFO Generating model 'Task'
+[2025-10-18 21:02:21] development __init__ migration INFO Context impl SQLiteImpl.
+[2025-10-18 21:02:21] development __init__ migration INFO Will assume non-transactional DDL.
+[2025-10-18 21:02:21] development _compare_tables compare INFO Detected added table 'task'
+Generating /db/alembic/versions/99e6d0cf0aec_create_task.py ...  done
+```
+
+> [!note]
+> Defining columns in the generate command is currently limited to basic Python types (int, float, str, bool, etc.).
+
+## Database Migrations
+Grace uses Alembic under the hood to manage schema migrations.
+Every time you generate a model or make changes to an existing one, Grace automatically detects the differences and creates a migration script for you in the `db/alembic/versions` directory.
+
+Each migration file contains the necessary SQL operations to bring your database schema in sync with your models.
+```python
+"""Create Task
+
+Revision ID: 99e6d0cf0aec
+Revises: 
+Create Date: 2025-10-18 21:02:21.978903
+
+"""
+import sqlmodel
+import sqlalchemy as sa
+from alembic import op
+
+
+# revision identifiers, used by Alembic.
+revision = '99e6d0cf0aec'
+down_revision = None
+branch_labels = None
+depends_on = None
+
+
+def upgrade() -> None:
+    op.create_table('task',
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('name', sqlmodel.sql.sqltypes.AutoString(), nullable=False),
+    sa.Column('description', sqlmodel.sql.sqltypes.AutoString(), nullable=False),
+    sa.Column('done', sa.Boolean(), nullable=False),
+    sa.PrimaryKeyConstraint('id')
+    )
+
+
+def downgrade() -> None:
+    op.drop_table('task')
+```
+
+You can inspect or modify these files manually if you need fine-grained control over schema changes, though for most use cases the auto-generated migrations will be sufficient.
+
+Example structure:
+```
+db/
+├── alembic/
+│   ├── versions/
+│   │   ├── 99e6d0cf0aec_create_task.py
+│   ├── env.py
+│   ├── script.py.mako
+```
+
+## Running Migrations
+
+Once a migration has been created, you can apply it to your database using:
+```bash
+$ grace db up
+```
+This command applies all pending migrations in order, updating your database schema to match your latest models.
+
+Example output:
+```
+[2025-10-18 21:05:42] development db_up INFO Applying migration 99e6d0cf0aec_create_task.py
+[2025-10-18 21:05:42] development db_up INFO Upgrade successful.
+```
 
 # Creating an Extension
 This guide is still being written!
