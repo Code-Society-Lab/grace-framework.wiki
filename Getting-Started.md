@@ -123,7 +123,7 @@ Now, let's run your bot with:
 ```
 $ grace run --watch
 ```
-> `--watch` enabled the hot reload
+> `--watch` enables the hot reload
 
 If your token is setup properly, it will show this:
 ```bash
